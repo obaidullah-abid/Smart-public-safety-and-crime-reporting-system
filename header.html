@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<!--this is for pashto language and dirction-->
+<html lang="ps" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <!--this is page name-->
+    <title>دعامه امنیت دخوندیتوب لپاره دراپور ورکولو سیسټم</title>
+    <!--bellow is five icon to display in the browser tab-->
+    <link rel="icon" type="image/x-icon" href="asset/Image/images (1).jpeg" />
+    <!--bellow is for link to css style sheet-->
+    <link rel="stylesheet" href="HomePageDesign.css" />
+    <style>
+      
+header {
+  height: 7.5em;
+  width: 100%;
+  padding: 0.63em 1.26em;
+  background-color: black;
+  border-bottom: 0.1em solid #2a2a2a;
+  display: flex;
+  flex-flow: row wrap;
+  justify-content: space-between;
+  align-items: center;
+  background-image: url("asset/Image/img1.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: sticky;
+  top: 0em;
+  z-index: 100;
+}
+.header-container {
+  /* color: white; */
+  width: 100%;
+  display: flex;
+  /* flex-direction: row;
+  flex-wrap: wrap; */
+  flex-flow: row wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.3em;
+  border: 0.1em solid none;
+  border-radius: 0.63em;
+  background: rgba(20, 20, 20, 0.8);
+}
+#logo-and-text {
+  display: flex;
+  flex-flow: row wrap;
+  justify-content: space-between;
+  gap: 0.5em;
+  align-items: center;
+  padding: 0.5em;
+  text-decoration: none;
+}
+
+#logo-and-text h1 {
+  font-size: 1em;
+  /* font-weight: bold; */
+}
+/*--------------------------navbar style------------------------------------------ */
+nav {
+  display: flex;
+  flex-flow: row wrap;
+  /* justify-content: center;
+  align-items: center; */
+  justify-content: space-between;
+  /* gap: 0.1em; */
+}
+nav > a {
+  /* color: white;
+  margin: 0 10px;
+  text-decoration: none; */
+  margin-left: 1em;
+  height: 2em;
+  padding: 0 0.5em;
+  display: flex;
+  align-items: center;
+  background-color: #222;
+  color: #d0d0d0;
+  text-decoration: none;
+  font-size: 1em;
+  font-weight: 600;
+  border-left: 2px solid #555;
+  border-bottom: 2px solid #555;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  clip-path: polygon(15% 0, 100% 0, 100% 100%, 0 100%);
+  flex: 1 1 auto;
+}
+.contact {
+  margin-left: 2em;
+}
+/* --------------------login buttons ----------------------------- */
+#login-btn {
+  display: flex;
+  flex-flow: row wrap;
+  justify-content: space-between;
+  gap: 0.5em;
+  align-items: center;
+  margin-left: 0.5em;
+}
+#login-btn a {
+  font-size: 1em;
+  text-decoration: none;
+  border: 0.1em solid gray;
+  border-radius: 0.8em;
+  background-color: #222;
+  height: 2em;
+  width: auto;
+  padding: 0 0.5em;
+  display: flex;
+  align-items: center;
+  color: #d0d0d0;
+  font-weight: 600;
+  border-left: 2px solid #555;
+  border-bottom: 2px solid #555;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  clip-path: polygon(0% 0, 100% 0, 100% 100%, 0 100%);
+}
+nav > a::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 0;
+  background-color: #444;
+  transition: height 0.3s ease;
+  z-index: -1;
+}
+#login-btn a::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 0;
+  background-color: #444;
+  transition: height 0.3s ease;
+  z-index: -1;
+}
+nav a:hover,
+nav a.active {
+  color: white;
+}
+#login-btn a:hover,
+#login-btn a.active {
+  color: white;
+}
+nav a:hover::before,
+nav a.active::before {
+  height: 20%;
+}
+#login-btn a:hover::before,
+#login-btn a.active::before {
+  height: 20%;
+}
+
+/* MOBILE MENU TOGGLE */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+.menu-toggle span {
+  width: 28px;
+  height: 3px;
+  background-color: #d0d0d0;
+  transition: all 0.3s ease;
+}
+/* -------------------humber ger for mobile by checkedbox-------------------------------------------------------------------- */
+
+/* hide checkbox */
+#menu-toggle {
+  display: none;
+}
+/* hamburger */
+.menu {
+  display: none;
+  font-size: 25px;
+  cursor: pointer;
+  margin-left: 0.5em;
+}
+/* -----------------------📱 Mobile--------------------------- */
+@media screen and (min-width: 250px) and (max-width: 768px) {
+  /* hide menu */
+  header {
+    height: auto;
+    padding: 15px 20px;
+    justify-content: space-between;
+  }
+  .header-container {
+    height: auto;
+    padding: 15px 20px;
+    justify-content: space-between;
+  }
+  #logo-and-text h1 {
+    font-size: 0.5em;
+  }
+  /* -------------------navbar responsivenes---------------------- */
+  nav {
+    display: none;
+    position: fixed;
+    top: 80px;
+    left: 20px;
+    right: auto;
+    background-color: #121212;
+    flex-direction: column;
+    padding: 20px;
+    gap: 10px;
+    border-bottom: 1px solid #2a2a2a;
+    max-height: calc(100vh - 80px);
+    overflow-y: auto;
+    z-index: 999;
+    width: auto;
+  }
+  nav a {
+    width: auto;
+    height: 50px;
+    flex-shrink: 0;
+    padding: 0 24px;
+    min-width: 150px;
+  }
+
+  /* show hamburger */
+  .menu {
+    display: block;
+  }
+
+  /* checkbox checked → show menu */
+  #menu-toggle:checked + .menu + nav {
+    display: flex;
+  }
+}
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="header-container">
+        <div id="logo-and-text">
+          <div id="logo">
+            <img
+              src="asset/Image/Islami_Amart_Logo.png"
+              alt="logo"
+              height="50"
+              width="50"
+            />
+          </div>
+          <div>
+            <h1>🚔دعامه امنیت دخوندیتوب لپاره دراپورورکولو سیسټم</h1>
+          </div>
+        </div>
+        <!-- hidden checkbox -->
+        <input type="checkbox" id="menu-toggle" />
+        <!-- hamburger icon -->
+        <label for="menu-toggle" class="menu">&#9776;</label>
+        <nav>
+            <a href="#" class="nav-links">🏡اصلی صفحه</a>
+            <a href="#services" class="nav-links">💁‍♂️خدمات</a></li>
+            <a href="aboutPage.html" class="nav-links">🙋‍♂️زموږپه اړه</a>
+            <a href="#" class="nav-links contact">📱اړیکه</a>
+        </nav>
+        <div id="login-btn">
+          <a href="#">🚪داخلیدل</a>
+          <a href="#">📝نوی حساب جوړول</a>
+        </div>
+       
+      </div>
+    </header>
+      </body>
+</html>
