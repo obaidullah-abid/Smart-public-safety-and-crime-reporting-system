@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ps" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Investigate Crime Report</title>
+    <link rel="stylesheet" href="investigation.css" />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      /* Header */
+      header {
+        background: #0a3d62;
+        color: white;
+        text-align: center;
+        padding: 20px;
+      }
+
+      /* Section */
+      .invest-section {
+        min-height: 100vh;
+        background: linear-gradient(135deg, #000, #0a3d62);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+      }
+
+      /* Container */
+      .invest-container {
+        width: 100%;
+        max-width: 600px;
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        padding: 25px;
+        border-radius: 15px;
+        color: white;
+      }
+
+      /* Case Info */
+      .case-info {
+        background: #222;
+        padding: 15px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+      }
+
+      /* Input */
+      .input-group {
+        margin-bottom: 15px;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .input-group label {
+        margin-bottom: 5px;
+      }
+
+      textarea,
+      select,
+      input {
+        padding: 10px;
+        border: none;
+        border-radius: 8px;
+        outline: none;
+      }
+
+      /* Timeline */
+      .timeline {
+        background: #222;
+        padding: 15px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+      }
+
+      .timeline ul {
+        padding-left: 20px;
+      }
+
+      .timeline li {
+        margin-bottom: 5px;
+      }
+
+      /* Button */
+      .submit-btn {
+        width: 100%;
+        padding: 12px;
+        border: none;
+        border-radius: 8px;
+        background: #00d2ff;
+        font-weight: bold;
+        cursor: pointer;
+      }
+
+      .submit-btn:hover {
+        background: #00aaff;
+      }
+
+      /* Responsive */
+      @media (max-width: 500px) {
+        .invest-container {
+          padding: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h2>د جرم د راپور پلټنه</h2>
+    </header>
+
+    <section class="invest-section">
+      <div class="invest-container">
+        <h2>قضیه سپارل</h2>
+
+        <!-- Case Info -->
+        <div class="case-info">
+          <p>📄 دقضیی ای ډي :123</p>
+          <p>📍 موقعیت:کندهار</p>
+          <p>📊 حالت :په تمه</p>
+        </div>
+
+        <!-- Notes -->
+        <div class="input-group">
+          <label>د پلټنې یادښتونه</label>
+          <textarea placeholder="تفصیل ولیکئ..."></textarea>
+        </div>
+
+        <!-- Status Update -->
+        <div class="input-group">
+          <label>حالت بدل کړئ</label>
+          <select>
+            <option>په جریان کي</option>
+            <option>په تمه</option>
+            <option>حل سوي قضیه</option>
+          </select>
+        </div>
+
+        <!-- Evidence -->
+        <div class="input-group">
+          <label>شواهد اضافه کړئ</label>
+          <input type="file" multiple />
+        </div>
+
+        <!-- Timeline -->
+        <div class="timeline">
+          <h3>📅 دوخت لړی</h3>
+          <ul>
+            <li>راپورراورسیدی</li>
+            <li>پلټنه شروع سوه</li>
+            <li>شواهدراټول سوه</li>
+          </ul>
+        </div>
+
+        <!-- Action -->
+        <button class="submit-btn">📤 Update Submit کړئ</button>
+      </div>
+    </section>
+  </body>
+</html>

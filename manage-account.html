@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ps" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Manage Account</title>
+    <link rel="stylesheet" href="manage.css" />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      /* Section */
+      .account-section {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #000, #0a3d62);
+        padding: 20px;
+      }
+
+      /* Form */
+      .account-form {
+        width: 100%;
+        max-width: 500px;
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        border-radius: 15px;
+        padding: 30px;
+        color: white;
+      }
+
+      /* Form Title */
+      .account-form h2 {
+        text-align: center;
+        margin-bottom: 20px;
+      }
+
+      /* Input Group */
+      .input-group {
+        margin-bottom: 15px;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .input-group label {
+        margin-bottom: 5px;
+      }
+
+      .input-group input,
+      .input-group select,
+      .input-group button {
+        padding: 10px;
+        border: none;
+        border-radius: 8px;
+        outline: none;
+        font-size: 14px;
+      }
+
+      /* Save Button */
+      button.save {
+        background: #00d2ff;
+        color: black;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      button.save:hover {
+        background: #00aaff;
+      }
+
+      /* Delete Button */
+      button.danger {
+        background: red;
+        color: white;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      button.danger:hover {
+        background: #cc0000;
+      }
+
+      /* Responsive */
+      @media (max-width: 500px) {
+        .account-form {
+          padding: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Account Form Section -->
+    <section class="account-section">
+      <form class="account-form">
+        <h2>ستاسو حساب اداره کړئ</h2>
+
+        <!-- Name -->
+        <div class="input-group">
+          <label>نوم</label>
+          <input type="text" placeholder="احمد خان" required />
+        </div>
+
+        <!-- Email -->
+        <div class="input-group">
+          <label>ایمیل</label>
+          <input type="email" placeholder="example@mail.com" required />
+        </div>
+
+        <!-- Phone -->
+        <div class="input-group">
+          <label>تلیفون</label>
+          <input type="text" placeholder="+93 700 000 000" />
+        </div>
+
+        <!-- Password -->
+        <div class="input-group">
+          <label>نوي پاسورډ بدل کړئ</label>
+          <input type="password" placeholder="New Password" />
+        </div>
+
+        <!-- Notifications -->
+        <div class="input-group">
+          <label>Notifications</label>
+          <select>
+            <option>All Notifications</option>
+            <option>Email Only</option>
+            <option>SMS Only</option>
+            <option>None</option>
+          </select>
+        </div>
+
+        <!-- Delete Account -->
+        <div class="input-group">
+          <button class="danger">❌ حساب ډیلیټول</button>
+        </div>
+
+        <!-- Save Changes -->
+        <div class="input-group">
+          <button class="save">💾 تغیرات ثببول</button>
+        </div>
+      </form>
+    </section>
+  </body>
+</html>

@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ps" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Criminal Database</title>
+    <link rel="stylesheet" href="criminal.css" />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      /* Header */
+      header {
+        background: #0a3d62;
+        color: white;
+        text-align: center;
+        padding: 20px;
+      }
+
+      /* Section */
+      .db-section {
+        min-height: 100vh;
+        background: linear-gradient(135deg, #000, #0a3d62);
+        padding: 20px;
+      }
+
+      /* Container */
+      .db-container {
+        max-width: 900px;
+        margin: auto;
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        padding: 20px;
+        border-radius: 15px;
+        color: white;
+      }
+
+      /* Search */
+      .search-box {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 20px;
+      }
+
+      .search-box input {
+        flex: 1;
+        padding: 10px;
+        border-radius: 8px;
+        border: none;
+      }
+
+      .search-box button {
+        padding: 10px;
+        border: none;
+        border-radius: 8px;
+        background: #00d2ff;
+      }
+
+      /* Form */
+      .form-box {
+        margin-bottom: 20px;
+      }
+
+      .form-box input {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 10px;
+        border-radius: 8px;
+        border: none;
+      }
+
+      .add-btn {
+        width: 100%;
+        padding: 10px;
+        background: green;
+        color: white;
+        border: none;
+        border-radius: 8px;
+      }
+
+      /* Table */
+      .table-box {
+        overflow-x: auto;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+      }
+
+      th,
+      td {
+        padding: 10px;
+        border-bottom: 1px solid #444;
+        text-align: left;
+      }
+
+      .risk {
+        color: red;
+        font-weight: bold;
+      }
+
+      /* Buttons */
+      td button {
+        margin-right: 5px;
+        padding: 5px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+
+      td .danger {
+        background: red;
+        color: white;
+      }
+
+      /* Export */
+      .export {
+        margin-top: 20px;
+        text-align: center;
+      }
+
+      .export button {
+        padding: 12px 20px;
+        border: none;
+        border-radius: 8px;
+        background: #00d2ff;
+        cursor: pointer;
+      }
+
+      /* Responsive */
+      @media (max-width: 600px) {
+        .search-box {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h2>د مجرمینو ډیټابېس مدیریت</h2>
+    </header>
+
+    <section class="db-section">
+      <div class="db-container">
+        <h2>مجرم ثبت او لټون</h2>
+
+        <!-- Search -->
+        <div class="search-box">
+          <input type="text" placeholder="د نوم یا ID له مخې لټون..." />
+          <button>🔍 لټون</button>
+        </div>
+
+        <!-- Add Criminal -->
+        <div class="form-box">
+          <h3>نوی مجرم ثبت کړئ</h3>
+
+          <input type="text" placeholder="نوم" />
+          <input type="text" placeholder="ID / CNIC" />
+          <input type="text" placeholder="جرم" />
+
+          <button class="add-btn">➕ ثبت کړئ</button>
+        </div>
+
+        <!-- Criminal List -->
+        <div class="table-box">
+          <h3>د مجرمینو لیست</h3>
+
+          <table>
+            <thead>
+              <tr>
+                <th>نوم</th>
+                <th>ID</th>
+                <th>جرم</th>
+                <th>حالت</th>
+                <th>عملیات</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <td>احمد</td>
+                <td>12345</td>
+                <td>غلا</td>
+                <td><span class="risk">ډیرخطرناک</span></td>
+                <td>
+                  <button>✏️</button>
+                  <button>🔗</button>
+                  <button>📜</button>
+                  <button class="danger">⚠️</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Export -->
+        <div class="export">
+          <button>⬇️ معلومات صادرول</button>
+        </div>
+      </div>
+    </section>
+  </body>
+</html>

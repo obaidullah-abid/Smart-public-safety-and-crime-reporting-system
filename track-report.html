@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ps" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Track Report</title>
+    <link rel="stylesheet" href="track.css" />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      /* Section */
+      .track-section {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #000, #0a3d62);
+        padding: 20px;
+      }
+
+      /* Main Box */
+      .track-box {
+        width: 100%;
+        max-width: 500px;
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        border-radius: 15px;
+        padding: 25px;
+        color: white;
+      }
+
+      /* Title */
+      .track-box h2 {
+        text-align: center;
+        margin-bottom: 20px;
+      }
+
+      /* Search */
+      .search-box {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 20px;
+      }
+
+      .search-box input {
+        flex: 1;
+        padding: 10px;
+        border: none;
+        border-radius: 8px;
+      }
+
+      .search-box button {
+        padding: 10px;
+        border: none;
+        border-radius: 8px;
+        background: #00d2ff;
+        cursor: pointer;
+      }
+
+      /* Status Card */
+      .status-card {
+        background: #222;
+        padding: 15px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+      }
+
+      /* Progress */
+      .progress {
+        margin-bottom: 20px;
+      }
+
+      .progress-bar {
+        width: 100%;
+        height: 10px;
+        background: #333;
+        border-radius: 10px;
+        overflow: hidden;
+        margin: 10px 0;
+      }
+
+      .progress-fill {
+        height: 100%;
+        background: #00d2ff;
+      }
+
+      /* Actions */
+      .actions {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .actions button {
+        padding: 10px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        background: #00d2ff;
+        font-weight: bold;
+      }
+
+      .actions .danger {
+        background: red;
+        color: white;
+      }
+
+      /* Responsive */
+      @media (max-width: 500px) {
+        .search-box {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <section class="track-section">
+      <div class="track-box">
+        <h2>د راپور وضعیت تعقیب</h2>
+
+        <!-- Search -->
+        <div class="search-box">
+          <input type="text" placeholder="Report ID داخل کړئ..." />
+          <button>🔍 لټون</button>
+        </div>
+
+        <!-- Status Card -->
+        <div class="status-card">
+          <h3>📄 راپور وضعیت: <span>راپورپه جریان کي دی</span></h3>
+          <p>پلټونکی:عابد👮</p>
+          <p>موقعیت:کندهار</p>
+        </div>
+
+        <!-- Progress -->
+        <div class="progress">
+          <h3>📊 دراپورپرمختګ</h3>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: 60%"></div>
+          </div>
+          <p>60% تکمیل سوی</p>
+        </div>
+
+        <!-- Actions -->
+        <div class="actions">
+          <button>⬇️  دراپورخلاصه ډانلوډکه</button>
+          <button>🔄 دراپورتازه معلومات غوښتل</button>
+          <button class="danger">❌راپورپای ته رسول</button>
+        </div>
+      </div>
+    </section>
+  </body>
+</html>

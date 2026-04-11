@@ -4,14 +4,14 @@
   box-sizing: border-box;
 }
 :root {
-  --background-color-variable: #1a1a1a;
-  --background-color-2ndvariable: black;
+  --background-color-1stvariable: black;
+  --background-color-2ndvariable: #1a1a1a;
   --text-color-variable: #d0d0d0;
   --border-color-variable: #2a2a2a;
   --header-container-variable: rgba(20, 20, 20, 0.8);
 }
 body {
-  background-color: var(--background-color-variable);
+  background-color: var(--background-color-1stvariable);
   color: var(--text-color-variable);
   line-height: 1.6;
 }
@@ -20,7 +20,7 @@ header {
   height: 7.5em;
   width: 100%;
   padding: 0.63em 1.26em;
-  background-color: var(--background-color-2ndvariable);
+  /* background-color: var(--background-color-1stvariable); */
   border-bottom: 0.1em solid var(--border-color-variable);
   display: flex;
   flex-flow: row wrap;
@@ -71,7 +71,7 @@ nav {
   justify-content: space-between;
   /* gap: 0.1em; */
 }
-nav > a {
+nav a {
   /* color: white;
   margin: 0 10px;
   text-decoration: none; */
@@ -80,7 +80,7 @@ nav > a {
   padding: 0 0.5em;
   display: flex;
   align-items: center;
-  background-color: var(--background-color-2ndvariable);
+  background-color: var(--background-color-1stvariable);
   color: var(--text-color-variable);
   text-decoration: none;
   font-size: 1em;
@@ -97,6 +97,44 @@ nav > a {
 .contact {
   margin-left: 2em;
 }
+
+/* ---------------- Dropdown ---------------- */
+
+/* parent */
+.dropdown{
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* dropdown menu */
+.dropdown-menu{
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: #121212;
+  display: none;
+  flex-direction: column;
+  min-width: 180px;
+  border-radius: 8px;
+  z-index: 1000;
+}
+
+/* dropdown links */
+.dropdown-menu a{
+  height: 50px;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  border: none;
+  clip-path: none; /* مهم */
+}
+
+/* hover show */
+.dropdown:hover .dropdown-menu{
+  display: flex;
+}
+
 /* --------------------login buttons ----------------------------- */
 #login-btn {
   display: flex;
@@ -117,7 +155,7 @@ nav > a {
   padding: 0 0.5em;
   display: flex;
   align-items: center;
-  color: #d0d0d0;
+  color: var(--text-color-variable);
   font-weight: 600;
   border-left: 2px solid var(--border-color-variable);
   border-bottom: 2px solid var(--border-color-variable);
@@ -127,14 +165,14 @@ nav > a {
   cursor: pointer;
   clip-path: polygon(0% 0, 100% 0, 100% 100%, 0 100%);
 }
-nav > a::before {
+nav a::before {
   content: "";
   position: absolute;
   bottom: 0;
   left: 0;
   width: 100%;
   height: 0;
-  background-color: var(--background-color-2ndvariable);
+  background-color: darkgray;
   transition: height 0.3s ease;
   z-index: -1;
 }
@@ -145,7 +183,7 @@ nav > a::before {
   left: 0;
   width: 100%;
   height: 0;
-  background-color: var(--background-color-2ndvariable);
+  background-color: darkgray;
   transition: height 0.3s ease;
   z-index: -1;
 }
@@ -219,11 +257,11 @@ nav a.active::before {
     top: 80px;
     left: 20px;
     right: auto;
-    background-color: #121212;
+    background-color: var(--background-color-2ndvariable);
     flex-direction: column;
     padding: 20px;
     gap: 10px;
-    border-bottom: 1px solid #2a2a2a;
+    border-bottom: 1px solid var(--border-color-variable);
     max-height: calc(100vh - 80px);
     overflow-y: auto;
     z-index: 999;
@@ -235,6 +273,17 @@ nav a.active::before {
     flex-shrink: 0;
     padding: 0 24px;
     min-width: 150px;
+  }
+   .dropdown{
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .dropdown-menu{
+    position: static;
+    display: flex;
+    background: none;
+    padding-left: 10px;
   }
 
   /* show hamburger */
