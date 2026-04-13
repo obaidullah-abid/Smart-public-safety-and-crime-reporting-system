@@ -3,9 +3,515 @@
   <head>
     <meta charset="UTF-8" />
     <title>About Us</title>
-    <link rel="stylesheet" href="aboutPageDesign.css" />
+    <style>
+      /* RESET */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body {
+        background: #0b0f1a;
+        color: white;
+      }
+       :root {
+
+    /* --background-color-1stvariable: #0d0d0d;
+  --background-color-2ndvariable: black; */
+
+  --background-color-1stvariable: #0b0f1a;
+  --background-color-2ndvariable: #0f1422;
+  --text-color-variable: #d0d0d0;
+  --border-color-variable: #2a2a2a;
+  --header-container-variable: rgba(11,15,26, 0.8);
+  /* --header-container-variable: rgba(20, 20, 20, 0.8); */
+}
+/* body {
+  background-color: var(--background-color-1stvariable);
+  color: var(--text-color-variable);
+  line-height: 1.6;
+} */
+
+     /* HEADER */
+header {
+  height: 7.5em;
+  width: 100%;
+  padding: 0.63em 1.26em;
+  /* background-color: var(--background-color-1stvariable); */
+  border-bottom: 0.1em solid var(--border-color-variable);
+  display: flex;
+  flex-flow: row wrap;
+  justify-content: space-between;
+  align-items: center;
+  background-image: url("asset/Image/img1.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: sticky;
+  top: 0em;
+  z-index: 100;
+}
+.header-container {
+  /* color: white; */
+  width: 100%;
+  display: flex;
+  /* flex-direction: row;
+  flex-wrap: wrap; */
+  flex-flow: row wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.3em;
+  border: 0.1em solid none;
+  border-radius: 0.63em;
+  background: var(--header-container-variable);
+}
+#logo-and-text {
+  display: flex;
+  flex-flow: row wrap;
+  justify-content: space-between;
+  gap: 0.5em;
+  align-items: center;
+  padding: 0.5em;
+  text-decoration: none;
+}
+
+#logo-and-text h1 {
+  font-size: 1em;
+  /* font-weight: bold; */
+}
+/*-------------------------- NAVIGATION ------------------------------------------ */
+nav {
+  display: flex;
+  flex-flow: row wrap;
+  /* justify-content: center;
+  align-items: center; */
+  justify-content: space-between;
+  /* gap: 0.1em; */
+}
+nav a {
+  /* color: white;
+  margin: 0 10px;
+  text-decoration: none; */
+  margin-left: 1em;
+  height: 2em;
+  padding: 0 0.5em;
+  display: flex;
+  align-items: center;
+  background-color: var(--background-color-1stvariable);
+  color: var(--text-color-variable);
+  text-decoration: none;
+  font-size: 1em;
+  font-weight: 600;
+  border-left: 2px solid var(--border-color-variable);
+  border-bottom: 2px solid var(--border-color-variable);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  clip-path: polygon(15% 0, 100% 0, 100% 100%, 0 100%);
+  flex: 1 1 auto;
+}
+nav a::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 0;
+  background-color: darkgray;
+  transition: height 0.3s ease;
+  z-index: -1;
+}
+nav a:hover,
+nav a.active {
+  color: white;
+}
+nav a:hover::before,
+nav a.active::before {
+  height: 20%;
+}
+.contact {
+  margin-left: 2em;
+}
+
+/* ---------------- Dropdown ---------------- */
+
+/* parent */
+.dropdown {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* dropdown menu */
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: #121212;
+  display: none;
+  flex-direction: column;
+  min-width: 200px;
+  border-radius: 8px;
+  z-index: 1000;
+}
+
+/* dropdown links */
+.dropdown-menu a {
+  height: 50px;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  border: none;
+  clip-path: none; /* مهم */
+}
+
+/* hover show */
+.dropdown:hover .dropdown-menu {
+  display: flex;
+}
+
+/* --------------------login buttons ----------------------------- */
+#login-btn {
+  display: flex;
+  flex-flow: row wrap;
+  justify-content: space-between;
+  gap: 0.5em;
+  align-items: center;
+  margin-left: 0.5em;
+}
+#login-btn a {
+  font-size: 1em;
+  text-decoration: none;
+  border: 0.1em solid var(--border-color-variable);
+  border-radius: 0.8em;
+  background-color: var(--background-color-2ndvariable);
+  height: 2em;
+  width: auto;
+  padding: 0 0.5em;
+  display: flex;
+  align-items: center;
+  color: var(--text-color-variable);
+  font-weight: 600;
+  border-left: 2px solid var(--border-color-variable);
+  border-bottom: 2px solid var(--border-color-variable);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  clip-path: polygon(0% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+#login-btn a::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 0;
+  background-color: darkgray;
+  transition: height 0.3s ease;
+  z-index: -1;
+}
+#login-btn a:hover,
+#login-btn a.active {
+  color: white;
+}
+#login-btn a:hover::before,
+#login-btn a.active::before {
+  height: 20%;
+}
+
+/* MOBILE MENU TOGGLE */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+.menu-toggle span {
+  width: 28px;
+  height: 3px;
+  background-color: #d0d0d0;
+  transition: all 0.3s ease;
+}
+
+/* hide checkbox */
+#menu-toggle {
+  display: none;
+}
+/* hamburger */
+.menu {
+  display: none;
+  font-size: 25px;
+  cursor: pointer;
+  margin-left: 0.5em;
+}
+/* -----------------------📱 Mobile--------------------------- */
+@media screen and (min-width: 250px) and (max-width: 768px) {
+  /* hide menu */
+  header {
+    height: auto;
+    padding: 15px 20px;
+    justify-content: space-between;
+  }
+  .header-container {
+    height: auto;
+    padding: 15px 20px;
+    justify-content: space-between;
+  }
+  #logo-and-text h1 {
+    font-size: 0.5em;
+  }
+  /* -------------------navbar responsivenes---------------------- */
+  nav {
+    display: none;
+    position: fixed;
+    top: 80px;
+    left: 20px;
+    right: auto;
+    background-color: var(--background-color-2ndvariable);
+    flex-direction: column;
+    padding: 20px;
+    gap: 10px;
+    border-bottom: 1px solid var(--border-color-variable);
+    max-height: calc(100vh - 80px);
+    overflow-y: auto;
+    z-index: 999;
+    width: auto;
+  }
+  nav a {
+    width: auto;
+    height: 50px;
+    flex-shrink: 0;
+    padding: 0 24px;
+    min-width: 150px;
+  }
+  /* .dropdown {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .dropdown-menu:hover {
+    position: static;
+    display: flex;
+    background: none;
+    padding-left: 10px;
+  } */
+
+  /* show hamburger */
+  .menu {
+    display: block;
+  }
+
+  /* checkbox checked → show menu */
+  #menu-toggle:checked + .menu + nav {
+    display: flex;
+  }
+}
+/* ---------------------------------------------------------- */
+
+/* MAIN */
+.about{
+  padding:60px 20px;
+  color:white;
+}
+
+/* TITLE */
+.about-title{
+  text-align:center;
+  margin-bottom:50px;
+}
+
+.about-title h1{
+  font-size:40px;
+}
+
+.about-title p{
+  color:#aaa;
+  margin-top:10px;
+}
+
+/* FLEX SECTION */
+.about-container{
+  display:flex;
+  gap:40px;
+  align-items:center;
+  margin-bottom:60px;
+  flex-flow: row wrap;
+}
+
+.about-container.reverse{
+  flex-direction:row-reverse;
+}
+
+.about-text{
+  flex:1;
+}
+
+.about-text h2{
+  color:#0a3d62;
+  margin-bottom:15px;
+}
+.about-text p{
+  line-height: 40px;
+}
+.about-img{
+  flex:1;
+}
+
+.about-img img{
+  width:100%;
+  border-radius:10px;
+}
+
+/* CARDS */
+.section{
+  margin-bottom:60px;
+  text-align:center;
+}
+
+.section h2{
+  margin-bottom:30px;
+  color:#0a3d62;
+}
+
+.cards{
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+  gap:20px;
+}
+
+.card{
+  background:rgb(56, 7, 7);
+  padding:20px;
+  border-radius:12px;
+  transition:0.3s;
+}
+
+.card:hover{
+  transform:translateY(-10px);
+  background:#222;
+}
+
+.card h3{
+  margin-bottom:10px;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .about-container{
+    flex-direction:column;
+  }
+
+  .about-container.reverse{
+    flex-direction:column;
+  }
+}
+/* ------Footer-section--- */
+.footer {
+  background-color: #0f1422;
+  color: white;
+  padding: 40px 20px;
+}
+
+.footer-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 30px;
+}
+
+.footer-box h3 {
+  margin-bottom: 15px;
+  color: #0a3d62;
+}
+
+.footer-box p,
+.footer-box a {
+  display: block;
+  margin-bottom: 10px;
+  color: #ccc;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.footer-box a:hover {
+  color: white;
+}
+
+/* bottom */
+.footer-bottom {
+  text-align: center;
+  margin-top: 30px;
+  border-top: 1px solid #333;
+  padding-top: 15px;
+  font-size: 14px;
+}
+    </style>
   </head>
   <body>
+    <header>
+      <div class="header-container">
+        <div id="logo-and-text">
+          <div id="logo">
+            <img
+              src="asset/Image/Islami_Amart_Logo.png"
+              alt="logo"
+              height="50"
+              width="50"
+            />
+          </div>
+          <div>
+            <h1>🚔دعامه امنیت دخوندیتوب لپاره دراپورورکولو سیسټم</h1>
+          </div>
+        </div>
+        <!-- hidden checkbox -->
+        <input type="checkbox" id="menu-toggle" />
+        <!-- hamburger icon -->
+        <label for="menu-toggle" class="menu">&#9776;</label>
+        <nav>
+            <a href="index.html" class="nav-links">🏡اصلی صفحه</a>
+            <a href="#services" class="nav-links">💁‍♂️خدمات</a></li>
+            <a href="aboutPage.html" class="nav-links">🙋‍♂️زموږپه اړه</a>
+            <a href="#footer" class="nav-links contact">📱اړیکه</a>    
+      <div class="dropdown">
+        <a href="#">عام وګړي ▾</a>
+        <div class="dropdown-menu">
+         <a href="submit-report.html">📤 راپور ثبت کړئ</a>
+         <a href="track-report.html">📊  دراپور وضعیت تعقیب کړئ</a>
+         <a href="manage-account.html">⚙️ حساب اداره کړئ</a>
+        </div>
+      </div>  
+       <div class="dropdown">
+        <a href="#">پولیس ▾</a>
+        <div class="dropdown-menu">
+         <a href="generate-case.html">📤 دقضیی راپورثبتول</a>
+         <a href="face-recognation.html">📊  دڅيري پیژندنی سیسټم</a>
+         <a href="investigation-crime-report.html">⚙️ دمجرمینو معلومات مدیریت کول</a>
+         <a href="manage-creminal-database.html">دقضیی پلټنه 📝</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <a href="#">مدیر ▾</a>
+        <div class="dropdown-menu">
+         <a href="user-management.html">👥  دکارونکو مدیریت</a>
+         <a href="data-analytics2.html">📊  دمعلوماتو تحلیل</a>
+         <a href="system-monitoring.html">⚙️ دسیستم څارنه</a>
+         <a href="security-management.html">🔐امنیت مدیریت</a>
+        </div>
+        </nav>
+        <div id="login-btn">
+          <a href="#">🚪داخلیدل</a>
+          <a href="#">📝نوی حساب جوړول</a>
+        </div>
+       
+      </div>
+    </header>
     <section class="about">
       <!-- TITLE -->
       <div class="about-title">
@@ -128,5 +634,41 @@
         </div>
       </div>
     </section>
+    <!-- Footer Section -->
+<footer class="footer" id="footer">
+
+  <div class="footer-container">
+
+    <!-- Contact Info -->
+    <div class="footer-box">
+      <h3>اړیکه</h3>
+      <p>📍 کندهار، افغانستان</p>
+      <p>📞 704567701(93+)</p>
+      <a href="abidobaidullah340.com">📧 abidobaidullah340.com</a>
+    </div>
+
+    <!-- Social Media -->
+    <div class="footer-box">
+      <h3>موږ تعقیب کړئ</h3>
+      <a href="https://www.facebook.com/share/1ApUKH9sw6/">🌐 Facebook</a>
+      <a href="https://x.com/ObaidullahAbed3">🐦Twitter</a>
+      <a href="https//t.me/obaidullah">📸 telegram</a>
+    </div>
+
+    <!-- Links -->
+    <div class="footer-box">
+      <h3>مهم لینکونه</h3>
+      <a href="previcy-policy.html">🔒 د محرمیت تګلاره</a>
+      <a href="terms.html">📄 د خدماتو شرایط</a>
+    </div>
+
+  </div>
+
+  <!-- Bottom -->
+  <div class="footer-bottom">
+    <p>© 2026  ټول حقونه خوندي دي د عابد ټکنالوجی کمپنی سره</p>
+  </div>
+
+</footer>
   </body>
 </html>
