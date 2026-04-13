@@ -314,7 +314,7 @@ nav a.active::before {
         display: flex;
         justify-content: center;
         align-items: center;
-        background: linear-gradient(135deg, #000, #0a3d62);
+        background: #0f1422;
         padding: 20px;
       }
 
@@ -401,6 +401,45 @@ nav a.active::before {
           flex-direction: column;
         }
       }
+/* ------Footer-section--- */
+.footer {
+  background: var(--background-color-2ndvariable);
+  color: white;
+  padding: 40px 20px;
+}
+
+.footer-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 30px;
+}
+
+.footer-box h3 {
+  margin-bottom: 15px;
+  color: #0a3d62;
+}
+
+.footer-box p,
+.footer-box a {
+  display: block;
+  margin-bottom: 10px;
+  color: #ccc;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.footer-box a:hover {
+  color: white;
+}
+
+/* bottom */
+.footer-bottom {
+  text-align: center;
+  margin-top: 30px;
+  border-top: 1px solid #333;
+  padding-top: 15px;
+  font-size: 14px;
+}
 
     </style>
   </head>

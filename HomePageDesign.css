@@ -673,7 +673,7 @@ main {
 
 .faq-question {
   display: block;
-  background: #999;
+  background: var(--background-color-1stvariable);
   color: white;
   padding: 15px 20px;
   font-size: 16px;
